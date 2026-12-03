@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Moments ♡</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+<style>
+:root {
+  --pink: #ffdce8;
+  --rose: #f28bad;
+  --ink: #694b5b;
+  --shadow: 0 12px 30px #a45d7c18;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #fff5f8, #fffaf2 48%, #f5f0ff);
+  color: var(--ink);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 14px;
+  padding: 11px 15px;
+  background: #f6a9c2;
+  color: #603b4d;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #e58dab;
+  transition: .15s;
+}
+
+button:hover { transform: translateY(-1px); }
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #e58dab;
+}
+
+button.secondary {
+  background: #eee5ff;
+  box-shadow: 0 4px 0 #d4c4f5;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+input, select {
+  border: 1px solid #efd2df;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fffdfd;
+  color: var(--ink);
+  min-width: 0;
+  width: 100%;
+  outline-color: #f29bbb;
+}
+
+.app {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px 16px 50px;
+}
+
+.hero {
+  text-align: center;
+  margin: 8px auto 22px;
+}
+
+.logo {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 1000;
+  letter-spacing: -2px;
+  color: #d96f98;
+  text-shadow: 2px 3px #ffe2ec;
+}
+
+.hero p { margin: 7px 0; color: #9b7888; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: #ffffffd9;
+  border: 1px solid #f7e0e9;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.panel h2 {
+  font-size: 1.1rem;
+  margin: 0 0 13px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.video-wrap {
+  position: relative;
+  background: #f5e8ee;
+  border: 2px solid #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: inset 0 0 0 1px #f2cfdd;
+}
+
+.video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: var(--video-filter, none);
+  transform: scaleX(-1);
+}
+
+.video-wrap .label {
+  position: absolute;
+  left: 9px;
+  bottom: 8px;
+  background: #fffdf0e8;
+  padding: 5px 9px;
+  border-radius: 9px;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.video-wrap .offline {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 12px;
+  color: #ad8294;
+  font-size: .9rem;
+}
+
+.status {
+  border-radius: 12px;
+  background: #fff1f6;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+  font-size: .9rem;
+  min-height: 40px;
+}
+
+.status.good { background: #eaf8ef; }
+.status.bad { background: #fff0ef; }
+
+.row {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.row > * { flex: 1; }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-size: .82rem;
+  font-weight: 900;
+}
+
+.mode-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.mode-row button { flex: 1; }
+
+.mode-row button.active {
+  background: #dff3ff;
+  box-shadow: 0 4px 0 #b7e2f6;
+}
+
+.capture-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.big {
+  font-size: 1rem;
+  padding: 14px;
+}
+
+.progress {
+  height: 8px;
+  background: #f6e8ef;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #f28bad;
+  transition: width .2s;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.result-set {
+  background: #fff8fb;
+  border: 1px solid #f4dce6;
+  border-radius: 20px;
+  padding: 14px;
+}
+
+.result-set h3 {
+  font-size: 1rem;
+  margin: 0 0 10px;
+}
+
+.strips {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.strip {
+  width: min(44%, 230px);
+  min-width: 135px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 5px 18px #7040521c;
+}
+
+.strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.downloads button {
+  font-size: .82rem;
+  padding: 9px 11px;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 12px;
+  color: #b28a9d;
+  background: #fff8fb;
+  border-radius: 18px;
+  border: 1px dashed #edcada;
+}
+
+.countdown {
+  position: fixed;
+  inset: 0;
+  background: #70405299;
+  z-index: 20;
+  display: none;
+  place-items: center;
+  color: white;
+  font-size: clamp(5rem, 20vw, 10rem);
+  font-weight: 1000;
+  text-shadow: 0 5px 0 #b84c78;
+}
+
+.countdown.show { display: grid; }
+
+.notice {
+  font-size: .8rem;
+  line-height: 1.45;
+  color: #987688;
+}
+
+.tag {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 4px 9px;
+  background: #f9e5ee;
+  font-size: .75rem;
+  font-weight: 900;
+}
+
+.footer {
+  text-align: center;
+  font-size: .8rem;
+  color: #b28b9c;
+  margin-top: 18px;
+}
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .app { padding: 16px 12px 35px; }
+  .panel { padding: 14px; }
+}
+
+@media (max-width: 420px) {
+  .video-grid { gap: 7px; }
+  .video-wrap .label { font-size: .68rem; }
+  .capture-actions { grid-template-columns: 1fr; }
+  .strip { min-width: 120px; width: 46%; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="logo">Little Moments ♡</div>
+    <p>a tiny virtual photobooth for you &amp; your favorite person</p>
+    <span class="tag">♡ stay close, even from far away ♡</span>
+  </header>
+
+  <main class="layout">
+    <section>
+      <div class="panel">
+        <h2>🎀 Your booth</h2>
+
+        <div class="mode-row">
+          <button id="soloBtn" class="active" type="button">Solo</button>
+          <button id="duoBtn" class="secondary" type="button">Duo / LDR</button>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-wrap">
+            <video id="localVideo" autoplay muted playsinline></video>
+            <div id="localOffline" class="offline">📷<br>Turn on your camera</div>
+            <span class="label">You ♡</span>
+          </div>
+
+          <div class="video-wrap" id="remoteWrap" style="display:none">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div id="remoteOffline" class="offline">💌<br>Waiting for your friend…</div>
+            <span class="label">Your friend ♡</span>
+          </div>
+        </div>
+
+        <div class="capture-actions">
+          <button id="cameraBtn" type="button">📷 Turn on camera</button>
+          <button id="captureBtn" class="big" type="button" disabled>♡ Take photos</button>
+        </div>
+
+        <div class="progress"><span id="progressBar"></span></div>
+        <div id="status" class="status">Ready when you are! Turn on your camera to start. ♡</div>
+      </div>
+
+      <div class="panel" id="connectionPanel" style="display:none">
+        <h2>🌷 Connect with your friend</h2>
+        <p class="notice">
+          Both people should open this same page and allow camera access.
+          One person shares their ID, and the other enters it below.
+          Keep this page open while taking photos.
+        </p>
+
+        <div class="field">
+          <label>Your ID</label>
+          <div class="row">
+            <input id="myPeerId" readonly placeholder="Turn on camera first">
+            <button id="copyIdBtn" class="secondary" type="button">Copy ID</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Friend's ID</label>
+          <input id="friendPeerId" placeholder="Paste your friend's ID here">
+        </div>
+
+        <button id="connectBtn" type="button">💌 Connect to friend</button>
+      </div>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h2>✨ Make it yours</h2>
+
+        <div class="grid2">
+          <div class="field">
+            <label>Photos</label>
+            <select id="photoCount">
+              <option value="3">3 photos · 1 strip</option>
+              <option value="6">6 photos · 2 strips</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Countdown</label>
+            <select id="countdown">
+              <option value="3">3 seconds</option>
+              <option value="5">5 seconds</option>
+              <option value="10">10 seconds</option>
+              <option value="0">No countdown</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Filter</label>
+            <select id="filter">
+              <option value="none">Original</option>
+              <option value="soft">Soft glow</option>
+              <option value="pink">Pink dream</option>
+              <option value="vintage">Vintage</option>
+              <option value="mono">B&amp;W</option>
+              <option value="warm">Warm</option>
+              <option value="cool">Cool</option>
+              <option value="dreamy">Dreamy</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Strip theme</label>
+            <select id="theme">
+              <option value="pink">Cotton candy</option>
+              <option value="lilac">Lavender</option>
+              <option value="blue">Baby blue</option>
+              <option value="cream">Vanilla cream</option>
+              <option value="mint">Minty</option>
+              <option value="dark">Midnight</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Little caption (optional)</label>
+          <input id="caption" maxlength="55" placeholder="e.g. best day with you ♡">
+        </div>
+
+        <div class="field">
+          <label>Decorations</label>
+          <select id="decor">
+            <option value="hearts">♡ Hearts</option>
+            <option value="stars">✦ Stars</option>
+            <option value="flowers">✿ Flowers</option>
+            <option value="bows">୨୧ Bows</option>
+            <option value="none">No decorations</option>
+          </select>
+        </div>
+
+        <p class="notice">
+          Tip: choose 6 photos to create two vertical strips with 3 photos each.
+          Use “Download both together” to save them in one PNG image.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>🧸 Your photo strips</h2>
+        <div id="results" class="results">
+          <div class="empty">Your cute photo strips will appear here after your session. ♡</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="footer">made with ♡ for little moments that matter</div>
+</div>
+
+<div id="countdownOverlay" class="countdown">3</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  const localVideo = $('localVideo');
+  const remoteVideo = $('remoteVideo');
+
+  let localStream = null;
+  let remoteStream = null;
+  let peer = null;
+  let activeCall = null;
+  let mode = 'solo';
+  let busy = false;
+  let shots = [];
+
+  const filterStyles = {
+    none: 'none',
+    soft: 'brightness(1.08) saturate(1.08) contrast(.95)',
+    pink: 'saturate(1.25) hue-rotate(-8deg) brightness(1.06)',
+    vintage: 'sepia(.28) saturate(.8) contrast(.92)',
+    mono: 'grayscale(1)',
+    warm: 'sepia(.18) saturate(1.2) hue-rotate(-8deg)',
+    cool: 'saturate(.9) hue-rotate(12deg) brightness(1.03)',
+    dreamy: 'brightness(1.12) saturate(.85) contrast(.88)'
+  };
+
+  const canvasFilters = { ...filterStyles };
+
+  const themes = {
+    pink: {
+      bg: '#ffe5ef',
+      ink: '#8d4f68',
+      accent: '#f5a4c0'
+    },
+    lilac: {
+      bg: '#eee5ff',
+      ink: '#67518e',
+      accent: '#bba2f1'
+    },
+    blue: {
+      bg: '#e1f4ff',
+      ink: '#416f8a',
+      accent: '#9bd8f5'
+    },
+    cream: {
+      bg: '#fff4dc',
+      ink: '#856743',
+      accent: '#e9c991'
+    },
+    mint: {
+      bg: '#e2f6e9',
+      ink: '#47745a',
+      accent: '#9ed6b1'
+    },
+    dark: {
+      bg: '#403344',
+      ink: '#fff0f7',
+      accent: '#c58bab'
+    }
+  };
+
+  function status(message, type = '') {
+    const el = $('status');
+    el.textContent = message;
+    el.className = 'status ' + type;
+  }
+
+  function updateFilter() {
+    const value = filterStyles[$('filter').value] || 'none';
+    localVideo.style.setProperty('--video-filter', value);
+    remoteVideo.style.setProperty('--video-filter', value);
+  }
+
+  $('filter').addEventListener('change', updateFilter);
+
+  function setMode(next) {
+    mode = next;
+
+    $('soloBtn').classList.toggle('active', mode === 'solo');
+    $('soloBtn').classList.toggle('secondary', mode !== 'solo');
+    $('duoBtn').classList.toggle('active', mode === 'duo');
+    $('duoBtn').classList.toggle('secondary', mode !== 'duo');
+
+    $('remoteWrap').style.display = mode === 'duo' ? 'block' : 'none';
+    $('connectionPanel').style.display = mode === 'duo' ? 'block' : 'none';
+
+    if (mode === 'solo') {
+      status('Solo mode selected. Just you and your cute poses! ♡');
+    } else {
+      status('Duo mode selected. Connect your friend to take photos together.');
+    }
+  }
+
+  $('soloBtn').addEventListener('click', () => setMode('solo'));
+  $('duoBtn').addEventListener('click', () => setMode('duo'));
+
+  async function startCamera() {
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error('Camera is not available. Open the page using localhost or HTTPS.');
+      }
+
+      localStream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: 'user',
+          width: { ideal: 1280 },
+          height: { ideal: 960 }
+        },
+        audio: false
+      });
+
+      localVideo.srcObject = localStream;
+      $('localOffline').style.display = 'none';
+      $('captureBtn').disabled = false;
+
+      if (window.Peer) {
+        if (peer) {
+          try { peer.destroy(); } catch (error) {}
+        }
+
+        peer = new Peer(undefined, { debug: 0 });
+
+        peer.on('open', id => {
+          $('myPeerId').value = id;
+          status('Camera is ready! Your ID is ready for your friend. ♡', 'good');
+        });
+
+        peer.on('call', call => {
+          if (activeCall) activeCall.close();
+
+          activeCall = call;
+          call.answer(localStream);
+          wireCall(call);
+        });
+
+        peer.on('error', error => {
+          if (error.type === 'peer-unavailable') {
+            status('That friend ID was not found. Check the ID and make sure your friend is online.', 'bad');
+          } else {
+            status('Connection note: ' + error.type + '. You can try connecting again.', 'bad');
+          }
+        });
+      } else {
+        status('Camera ready, but the online connection library did not load. Check your internet.', 'bad');
+      }
+
+      updateFilter();
+    } catch (error) {
+      status(error.message || 'Could not access your camera. Please allow camera permission.', 'bad');
+    }
+  }
+
+  function wireCall(call) {
+    call.on('stream', stream => {
+      remoteStream = stream;
+      remoteVideo.srcObject = stream;
+      $('remoteOffline').style.display = 'none';
+      status('You are connected! Get ready for your photo session. ♡', 'good');
+    });
+
+    call.on('close', () => {
+      remoteStream = null;
+      remoteVideo.srcObject = null;
+      $('remoteOffline').style.display = 'grid';
+      status('Your friend disconnected. You can reconnect anytime.');
+    });
+
+    call.on('error', () => {
+      status('The video connection had a problem. Try connecting again.', 'bad');
+    });
+  }
+
+  $('cameraBtn').addEventListener('click', startCamera);
+
+  $('copyIdBtn').addEventListener('click', async () => {
+    const id = $('myPeerId').value;
+
+    if (!id) {
+      status('Turn on your camera first to create your ID.', 'bad');
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(id);
+      status('Your ID was copied! Send it to your friend. ♡', 'good');
+    } catch (error) {
+      $('myPeerId').select();
+      status('Select and copy your ID, then send it to your friend.');
+    }
+  });
+
+  $('connectBtn').addEventListener('click', () => {
+    const id = $('friendPeerId').value.trim();
+
+    if (!peer || !localStream) {
+      status('Turn on your camera first.', 'bad');
+      return;
+    }
+
+    if (!id) {
+      status("Paste your friend's ID first.", 'bad');
+      return;
+    }
+
+    if (id === $('myPeerId').value) {
+      status("That's your own ID! Enter your friend's ID.", 'bad');
+      return;
+    }
+
+    try {
+      if (activeCall) activeCall.close();
+
+      activeCall = peer.call(id, localStream);
+      wireCall(activeCall);
+
+      status('Calling your friend… make sure they have turned on their camera.');
+    } catch (error) {
+      status('Could not start the call. Please try again.', 'bad');
+    }
+  });
+
+  function getFilter() {
+    return canvasFilters[$('filter').value] || 'none';
+  }
+
+  async function waitForVideo(video) {
+    if (video.readyState >= 2 && video.videoWidth) return;
+
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        reject(new Error('Video is taking too long to load.'));
+      }, 12000);
+
+      video.addEventListener('loadeddata', () => {
+        clearTimeout(timeout);
+        resolve();
+      }, { once: true });
+    });
+  }
+
+  function drawVideoFrame(video, ctx, x, y, w, h, mirror = true) {
+    if (!video || !video.videoWidth || video.readyState < 2) {
+      ctx.fillStyle = '#f5dce7';
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = '#9b7888';
+      ctx.font = 'bold 16px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('waiting for video', x + w / 2, y + h / 2);
+      return;
+    }
+
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+    const scale = Math.max(w / vw, h / vh);
+    const sw = w / scale;
+    const sh = h / scale;
+    const sx = (vw - sw) / 2;
+    const sy = (vh - sh) / 2;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    ctx.filter = getFilter();
+
+    if (mirror) {
+      ctx.translate(x + w, y);
+      ctx.scale(-1, 1);
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
+    } else {
+      ctx.drawImage(video, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    ctx.restore();
+  }
+
+  function decoration(ctx, kind, x, y, w) {
+    if (kind === 'none') return;
+
+    const sets = {
+      hearts: '♡  ♥  ♡',
+      stars: '✦  ☆  ✦',
+      flowers: '✿  ❀  ✿',
+      bows: '୨୧  ♡  ୨୧'
+    };
+
+    ctx.save();
+    ctx.fillStyle = themes[$('theme').value].ink;
+    ctx.font = `bold ${Math.max(16, w * .075)}px Arial`;
+    ctx.textAlign = 'center';
+    ctx.fillText(sets[kind] || '♡', x + w / 2, y);
+    ctx.restore();
+  }
+
+  async function takeOne(index, total) {
+    const seconds = Number($('countdown').value);
+    const overlay = $('countdownOverlay');
+
+    if (seconds > 0) {
+      overlay.classList.add('show');
+
+      for (let n = seconds; n > 0; n--) {
+        overlay.textContent = n;
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
+
+      overlay.textContent = '♡';
+      await new Promise(resolve => setTimeout(resolve, 250));
+      overlay.classList.remove('show');
+    }
+
+    const w = 720;
+    const h = 540;
+    const canvas = document.createElement('canvas');
+
+    canvas.width = w;
+    canvas.height = h;
+
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, w, h);
+
+    if (mode === 'duo') {
+      drawVideoFrame(localVideo, ctx, 0, 0, w / 2, h, true);
+
+      if (remoteStream && remoteVideo.videoWidth) {
+        drawVideoFrame(remoteVideo, ctx, w / 2, 0, w / 2, h, true);
+      } else {
+        ctx.fillStyle = '#f8e8f0';
+        ctx.fillRect(w / 2, 0, w / 2, h);
+        ctx.fillStyle = '#9b7888';
+        ctx.font = 'bold 24px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Friend not connected', w * .75, h / 2);
+      }
+
+      ctx.fillStyle = '#ffffffaa';
+      ctx.fillRect(w / 2 - 2, 0, 4, h);
+    } else {
+      drawVideoFrame(localVideo, ctx, 0, 0, w, h, true);
+    }
+
+    return {
+      url: canvas.toDataURL('image/jpeg', .92),
+      index
+    };
+  }
+
+  function makeStrip(items, stripNumber) {
+    const theme = themes[$('theme').value];
+    const caption = $('caption').value.trim();
+    const decor = $('decor').value;
+
+    const cellW = 360;
+    const cellH = 270;
+    const pad = 18;
+    const top = 42;
+    const bottom = caption ? 66 : 44;
+    const gap = 8;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = cellW + pad * 2;
+    canvas.height = top + items.length * cellH + (items.length - 1) * gap + bottom;
+
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    decoration(ctx, decor, pad, 29, cellW);
+
+    return Promise.all(items.map(shot => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = shot.url;
+    }))).then(images => {
+      images.forEach((img, i) => {
+        const y = top + i * (cellH + gap);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(pad - 4, y - 4, cellW + 8, cellH + 8);
+        ctx.drawImage(img, pad, y, cellW, cellH);
+      });
+
+      if (caption) {
+        ctx.fillStyle = theme.ink;
+        ctx.font = 'bold 17px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(caption.slice(0, 55), canvas.width / 2, canvas.height - 27);
+      }
+
+      ctx.fillStyle = theme.ink;
+      ctx.font = 'bold 11px Arial';
+      ctx.textAlign = 'right';
+      ctx.fillText('LITTLE MOMENTS ♡', canvas.width - pad, canvas.height - 9);
+
+      return {
+        url: canvas.toDataURL('image/png'),
+        canvas,
+        stripNumber
+      };
+    });
+  }
+
+  function downloadData(url, filename) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+
+  // Combine two complete vertical strips into ONE PNG.
+  function combineStrips(strips) {
+    if (strips.length === 1) {
+      return strips[0].url;
+    }
+
+    const gap = 18;
+    const padding = 18;
+
+    const widths = strips.map(strip => strip.canvas.width);
+    const heights = strips.map(strip => strip.canvas.height);
+
+    const combinedWidth =
+      widths.reduce((sum, width) => sum + width, 0) +
+      gap * (strips.length - 1) +
+      padding * 2;
+
+    const combinedHeight = Math.max(...heights) + padding * 2;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = combinedWidth;
+    canvas.height = combinedHeight;
+
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = themes[$('theme').value].bg;
+    ctx.fillRect(0, 0, combinedWidth, combinedHeight);
+
+    let x = padding;
+
+    strips.forEach(strip => {
+      const y = padding + (combinedHeight - padding * 2 - strip.canvas.height) / 2;
+
+      ctx.drawImage(strip.canvas, x, y);
+      x += strip.canvas.width + gap;
+    });
+
+    return canvas.toDataURL('image/png');
+  }
+
+  function renderResults(strips, count) {
+    const results = $('results');
+    results.innerHTML = '';
+
+    const set = document.createElement('div');
+    set.className = 'result-set';
+
+    const heading = document.createElement('h3');
+    heading.textContent = count === 6
+      ? '🎀 Your two matching strips'
+      : '🎀 Your photo strip';
+
+    set.appendChild(heading);
+
+    const images = document.createElement('div');
+    images.className = 'strips';
+
+    strips.forEach((strip, index) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'strip';
+
+      const img = document.createElement('img');
+      img.src = strip.url;
+      img.alt = `Photo strip ${index + 1}`;
+
+      wrap.appendChild(img);
+      images.appendChild(wrap);
+    });
+
+    set.appendChild(images);
+
+    const downloads = document.createElement('div');
+    downloads.className = 'downloads';
+
+    const combined = document.createElement('button');
+    combined.type = 'button';
+    combined.textContent = count === 6
+      ? '⬇ Download both together'
+      : '⬇ Download strip';
+
+    combined.addEventListener('click', () => {
+      const combinedImage = combineStrips(strips);
+
+      downloadData(
+        combinedImage,
+        count === 6
+          ? 'little-moments-two-strips-together.png'
+          : 'little-moments-strip.png'
+      );
+    });
+
+    downloads.appendChild(combined);
+
+    if (count === 6) {
+      strips.forEach((strip, index) => {
+        const button = document.createElement('button');
+        button.className = 'secondary';
+        button.type = 'button';
+        button.textContent = `⬇ Strip ${index + 1}`;
+
+        button.addEventListener('click', () => {
+          downloadData(strip.url, `little-moments-strip-${index + 1}.png`);
+        });
+
+        downloads.appendChild(button);
+      });
+    }
+
+    set.appendChild(downloads);
+    results.prepend(set);
+  }
+
+  $('captureBtn').addEventListener('click', async () => {
+    if (busy) return;
+
+    if (!localStream) {
+      status('Turn on your camera first.', 'bad');
+      return;
+    }
+
+    if (mode === 'duo' && !remoteStream) {
+      status('Duo mode needs your friend to connect first. You can switch to Solo if you want to take photos alone.', 'bad');
+      return;
+    }
+
+    busy = true;
+    $('captureBtn').disabled = true;
+    $('cameraBtn').disabled = true;
+    $('progressBar').style.width = '0%';
+
+    shots = [];
+
+    const count = Number($('photoCount').value);
+
+    status('Get ready! Making your little memories… ♡');
+
+    try {
+      await waitForVideo(localVideo);
+
+      if (mode === 'duo') {
+        await waitForVideo(remoteVideo);
+      }
+
+      for (let i = 0; i < count; i++) {
+        status(`Photo ${i + 1} of ${count}… pose! ♡`);
+
+        shots.push(await takeOne(i, count));
+
+        $('progressBar').style.width = ((i + 1) / count * 100) + '%';
+
+        if (i < count - 1) {
+          await new Promise(resolve => setTimeout(resolve, 700));
+        }
+      }
+
+      // Six photos become two strips, with three photos per strip.
+      const groups = count === 6
+        ? [shots.slice(0, 3), shots.slice(3, 6)]
+        : [shots];
+
+      const strips = [];
+
+      for (let i = 0; i < groups.length; i++) {
+        strips.push(await makeStrip(groups[i], i + 1));
+      }
+
+      renderResults(strips, count);
+
+      status('Done! Your strips are ready to download. ♡', 'good');
+    } catch (error) {
+      console.error(error);
+      status(
+        error.message || 'Something went wrong while making the strips. Please try again.',
+        'bad'
+      );
+    } finally {
+      busy = false;
+      $('captureBtn').disabled = !localStream;
+      $('cameraBtn').disabled = false;
+    }
+  });
+
+  updateFilter();
+})();
+</script>
+</body>
+</html>
